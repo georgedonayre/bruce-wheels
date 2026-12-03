@@ -1,0 +1,65 @@
+:root {
+  --bat-black: #0b0b0d;
+  --bat-card: #16161a;
+  --bat-border: #2a2a30;
+  --bat-yellow: #f5c518;
+  --bat-text-dim: #9a9aa3;
+}
+
+body {
+  background-color: var(--bat-black);
+  color: #e8e8ea;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.navbar-brand {
+  font-family: "Oswald", sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.navbar {
+  background-color: #000;
+  border-bottom: 1px solid var(--bat-yellow);
+}
+
+.navbar-brand {
+  color: var(--bat-yellow) !important;
+}
+
+.card {
+  background-color: var(--bat-card);
+  border: 1px solid var(--bat-border);
+}
+
+.btn-bat {
+  background-color: var(--bat-yellow);
+  color: #000;
+  font-weight: 600;
+  border: none;
+}
+.btn-bat:hover {
+  background-color: #ffd93d;
+  color: #000;
+}
+
+.text-dim {
+  color: var(--bat-text-dim);
+}
+.text-bat {
+  color: var(--bat-yellow);
+}
+
+/* status badges for the catalog */
+.badge-available {
+  background-color: #1f8f4e;
+}
+.badge-reserved {
+  background-color: #c98a00;
+}
+.badge-sold {
+  background-color: #8b2b2b;
+}
