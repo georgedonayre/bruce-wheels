@@ -1,3 +1,3 @@
-config/db.php
 .git/
 node_modules/
+database/seed.sql
