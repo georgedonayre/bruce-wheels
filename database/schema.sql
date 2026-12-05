@@ -92,7 +92,7 @@ CREATE TABLE vehicles (
   year         SMALLINT NOT NULL,
   color        VARCHAR(30) NOT NULL,
   mileage_km   INT NOT NULL DEFAULT 0,
-  `condition`  ENUM('new', 'used') NOT NULL,
+  vehicle_condition  ENUM('new', 'used') NOT NULL,
   price        DECIMAL(12,2) NOT NULL,
   description  TEXT NULL,
   status       ENUM('available', 'reserved', 'sold') NOT NULL DEFAULT 'available',
