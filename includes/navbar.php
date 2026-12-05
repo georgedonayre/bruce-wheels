@@ -15,32 +15,13 @@
                 </li>
 
                 <?php
-                // TODO: customer and role-based nav links using $_SESSION['role'] ('customer', 'staff', 'admin')
+                // TODO: customer and role-based nav links
                 ?>
             </ul>
 
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-                <?php if (!empty($_SESSION['user_id'])): ?>
-                    <li class="nav-item">
-                        <span class="nav-link text-dim">
-                            Hi, <?= e($_SESSION['full_name']) ?>
-                            <?php if (($_SESSION['role'] ?? 'customer') !== 'customer'): ?>
-                                <span class="badge bg-warning text-dark ms-1"><?= e(ucfirst($_SESSION['role'])) ?></span>
-                            <?php endif; ?>
-                        </span>
-                    </li>
-                    <li class="nav-item">
-                        <a class="btn btn-outline-warning btn-sm" href="<?= e(url('logout.php')) ?>">Logout</a>
-                    </li>
-                <?php else: ?>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= e(url('login.php')) ?>">Login</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="btn btn-bat btn-sm" href="<?= e(url('register.php')) ?>">Register</a>
-                    </li>
-                <?php endif; ?>
-            </ul>
+            <?php
+            // TODO: auth buttons
+            ?>
         </div>
     </div>
 </nav>
