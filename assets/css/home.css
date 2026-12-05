@@ -1,0 +1,54 @@
+.hero {
+  padding: 5rem 0;
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(245, 197, 24, 0.1),
+      transparent 45%
+    ),
+    var(--bat-black);
+  border-bottom: 1px solid var(--bat-border);
+}
+
+.hero-search {
+  border-top: 3px solid var(--bat-yellow);
+}
+
+.trust-bar {
+  padding: 2rem 0;
+  background-color: var(--bat-card);
+  border-bottom: 1px solid var(--bat-border);
+}
+
+.trust-number {
+  font-family: "Oswald", sans-serif;
+  font-size: 2rem;
+  color: var(--bat-yellow);
+  line-height: 1.2;
+}
+
+.home-section {
+  padding: 4rem 0;
+}
+
+.home-section-alt {
+  background-color: var(--bat-card);
+  border-top: 1px solid var(--bat-border);
+  border-bottom: 1px solid var(--bat-border);
+}
+
+.home-cta {
+  border-top: 1px solid var(--bat-border);
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--bat-yellow);
+  border-radius: 50%;
+  color: var(--bat-yellow);
+  font-family: "Oswald", sans-serif;
+}
