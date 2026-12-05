@@ -138,7 +138,7 @@ include __DIR__ . '/includes/header.php';
         <div class="col-md-8 col-lg-6">
             <div class="card p-4 p-md-5">
                 <p class="text-bat text-uppercase small fw-bold mb-1">Sales Processing</p>
-                <h1 class="h3 mb-4">Mark vehicle as sold</h1>
+                <h1 class="h3 mb-4">Sold Vehicles</h1>
 
                 <?php if ($error !== ''): ?>
                     <div class="alert alert-danger" role="alert"><?= e($error) ?></div>
