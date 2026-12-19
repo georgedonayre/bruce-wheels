@@ -93,23 +93,6 @@ Follow the steps in order. The order matters, especially steps 5 to 8.
 > accounts), so vehicles added by hand are removed when it runs. Both
 > files can safely be run again.
 
-## Troubleshooting
-
-| Problem                                                                                          | Likely cause and fix                                                                                                                                                                          |
-| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `#1046 No database selected` when importing                                                      | Click `bruce_wheels` in the phpMyAdmin sidebar, then import again.                                                                                                                            |
-| `#1048 Column 'user_id' cannot be null` (or `customer_id` / `sold_by`) when importing `seed.sql` | One or more test accounts do not exist yet. Register all four accounts in step 6 (check the exact emails), then run `seed.sql` again.                                                         |
-| `#1050 Table already exists`                                                                     | An older copy of the tables exists. Re-import the current `schema.sql`; it drops the old tables first.                                                                                        |
-| `#1062 Duplicate entry`                                                                          | `seed.sql` was edited or partially run. Run `seed.sql` again from the top; it clears the sample data first.                                                                                   |
-| `#1452 Cannot add or update a child row`                                                         | `seed.sql` was run before `schema.sql`, or the schema import failed partway. Re-import `schema.sql`, register the accounts if needed, then import `seed.sql`.                                 |
-| `#1146 Table doesn't exist`                                                                      | `schema.sql` was imported into a different database. Select `bruce_wheels` and import it again.                                                                                               |
-| Cannot log in as staff or admin                                                                  | `seed.sql` has not been run yet, or ran before the accounts existed. Make sure the accounts are registered, then run `seed.sql`.                                                              |
-| Database connection error / blank page                                                           | MySQL is not running, or the values in `config/db.php` are wrong (host, database name, user, password).                                                                                       |
-| Page, CSS or image paths are broken                                                              | Check the base URL in `config/config.php` and that the folder is named `bruce-wheels` inside `htdocs`. Open the site through `http://localhost/bruce-wheels/`, not by double-clicking a file. |
-| Vehicle images do not show                                                                       | Only vehicle 3 has sample photos (`assets/img/vehicles/3-1.webp`, `3-2.webp`). Make sure the `assets/` folder was extracted. Other vehicles show no photo.                                    |
-| Apache will not start                                                                            | Another program is using port 80 (Skype, IIS, etc.). Stop it or change Apache's port in XAMPP, and use that port in the URL and base URL.                                                     |
-| Import fails because the file is too large                                                       | Not expected for these files. If it happens, raise `upload_max_filesize` and `post_max_size` in `php.ini`, then restart Apache.                                                               |
-
 ## Where to start
 
 Always use the website through Apache:
