@@ -7,7 +7,7 @@ viewing system information.
 
 ## Live Demo
 
-**Website:** [Bruce Wheels](http://bruce-wheels.infy.click/)
+**Website:** [Bruce Wheels](https://bruce-wheels.infy.click/)
 
 The project is deployed and accessible online. You can use the following test accounts to explore the different user roles and features.
 
