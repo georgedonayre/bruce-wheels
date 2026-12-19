@@ -1,11 +1,32 @@
+-- bruce wheels sample data
+-- import schema.sql first
+-- register cx1@gmail.com, cx2@gmail.com, staff1@gmail.com and admin1@gmail.com on the website first (any password)
+-- then select `bruce_wheels` in phpmyadmin and import
+-- safe to re-run: clears every table except users, so hand-added vehicles get wiped
 
-UPDATE users SET role = 'staff' WHERE email = 'staff1@gmail.com';
-UPDATE users SET role = 'admin' WHERE email = 'admin1@gmail.com';
+-- set roles
+UPDATE users SET role = 'staff'    WHERE email = 'staff1@gmail.com';
+UPDATE users SET role = 'admin'    WHERE email = 'admin1@gmail.com';
 UPDATE users SET role = 'customer' WHERE email IN ('cx1@gmail.com', 'cx2@gmail.com');
 
 SET @cx1   := (SELECT user_id FROM users WHERE email = 'cx1@gmail.com');
 SET @cx2   := (SELECT user_id FROM users WHERE email = 'cx2@gmail.com');
 SET @staff := (SELECT user_id FROM users WHERE email = 'staff1@gmail.com');
+
+-- clear old data
+SET FOREIGN_KEY_CHECKS = 0;
+DELETE FROM wishlists;
+DELETE FROM sales;
+DELETE FROM reservations;
+DELETE FROM vehicle_photos;
+DELETE FROM vehicles;
+DELETE FROM variants;
+DELETE FROM models;
+DELETE FROM makes;
+ALTER TABLE reservations AUTO_INCREMENT = 1;
+ALTER TABLE sales AUTO_INCREMENT = 1;
+ALTER TABLE vehicle_photos AUTO_INCREMENT = 1;
+SET FOREIGN_KEY_CHECKS = 1;
 
 INSERT INTO makes (make_id, name) VALUES
   (1, 'Disney'),
@@ -81,65 +102,10 @@ INSERT INTO vehicles (vehicle_id, variant_id, vin, year, color, mileage_km, vehi
   (20, 20, 'TESTISUZUMUX00000', 2023, 'Black', 18000, 'used', '1950000.00', 'Isuzu mu-X LS-E family SUV featuring a 3.0L turbo diesel engine, automatic transmission, and spacious seven-seat interior.', 'available', 0, '2026-12-05 20:36:01', '2026-12-05 20:36:01'),
   (21, 21, 'TESTISUZUTRAVIZ00', 2022, 'White', 28000, 'used', '850000.00', 'Isuzu Traviz S light commercial truck featuring a reliable diesel engine, manual transmission, and practical cargo capacity.', 'available', 0, '2026-12-05 20:36:10', '2026-12-05 20:36:10');
 
-
+-- only vehicle 3 has photos (3-1.webp, 3-2.webp in assets/img/vehicles)
 INSERT INTO vehicle_photos (vehicle_id, file_path, is_primary, sort_order) VALUES
-  (3, 'vehicles/3/01.jpg', 1, 0),
-  (3, 'vehicles/3/02.jpg', 0, 1),
-  (3, 'vehicles/3/03.jpg', 0, 2),
-  (4, 'vehicles/4/01.jpg', 1, 0),
-  (4, 'vehicles/4/02.jpg', 0, 1),
-  (4, 'vehicles/4/03.jpg', 0, 2),
-  (5, 'vehicles/5/01.jpg', 1, 0),
-  (5, 'vehicles/5/02.jpg', 0, 1),
-  (5, 'vehicles/5/03.jpg', 0, 2),
-  (6, 'vehicles/6/01.jpg', 1, 0),
-  (6, 'vehicles/6/02.jpg', 0, 1),
-  (6, 'vehicles/6/03.jpg', 0, 2),
-  (7, 'vehicles/7/01.jpg', 1, 0),
-  (7, 'vehicles/7/02.jpg', 0, 1),
-  (7, 'vehicles/7/03.jpg', 0, 2),
-  (8, 'vehicles/8/01.jpg', 1, 0),
-  (8, 'vehicles/8/02.jpg', 0, 1),
-  (8, 'vehicles/8/03.jpg', 0, 2),
-  (9, 'vehicles/9/01.jpg', 1, 0),
-  (9, 'vehicles/9/02.jpg', 0, 1),
-  (9, 'vehicles/9/03.jpg', 0, 2),
-  (10, 'vehicles/10/01.jpg', 1, 0),
-  (10, 'vehicles/10/02.jpg', 0, 1),
-  (10, 'vehicles/10/03.jpg', 0, 2),
-  (11, 'vehicles/11/01.jpg', 1, 0),
-  (11, 'vehicles/11/02.jpg', 0, 1),
-  (11, 'vehicles/11/03.jpg', 0, 2),
-  (12, 'vehicles/12/01.jpg', 1, 0),
-  (12, 'vehicles/12/02.jpg', 0, 1),
-  (12, 'vehicles/12/03.jpg', 0, 2),
-  (13, 'vehicles/13/01.jpg', 1, 0),
-  (13, 'vehicles/13/02.jpg', 0, 1),
-  (13, 'vehicles/13/03.jpg', 0, 2),
-  (14, 'vehicles/14/01.jpg', 1, 0),
-  (14, 'vehicles/14/02.jpg', 0, 1),
-  (14, 'vehicles/14/03.jpg', 0, 2),
-  (15, 'vehicles/15/01.jpg', 1, 0),
-  (15, 'vehicles/15/02.jpg', 0, 1),
-  (15, 'vehicles/15/03.jpg', 0, 2),
-  (16, 'vehicles/16/01.jpg', 1, 0),
-  (16, 'vehicles/16/02.jpg', 0, 1),
-  (16, 'vehicles/16/03.jpg', 0, 2),
-  (17, 'vehicles/17/01.jpg', 1, 0),
-  (17, 'vehicles/17/02.jpg', 0, 1),
-  (17, 'vehicles/17/03.jpg', 0, 2),
-  (18, 'vehicles/18/01.jpg', 1, 0),
-  (18, 'vehicles/18/02.jpg', 0, 1),
-  (18, 'vehicles/18/03.jpg', 0, 2),
-  (19, 'vehicles/19/01.jpg', 1, 0),
-  (19, 'vehicles/19/02.jpg', 0, 1),
-  (19, 'vehicles/19/03.jpg', 0, 2),
-  (20, 'vehicles/20/01.jpg', 1, 0),
-  (20, 'vehicles/20/02.jpg', 0, 1),
-  (20, 'vehicles/20/03.jpg', 0, 2),
-  (21, 'vehicles/21/01.jpg', 1, 0),
-  (21, 'vehicles/21/02.jpg', 0, 1),
-  (21, 'vehicles/21/03.jpg', 0, 2);
+  (3, 'assets/img/vehicles/3-1.webp', 1, 0),
+  (3, 'assets/img/vehicles/3-2.webp', 0, 1);
 
 INSERT INTO reservations (user_id, vehicle_id, status, handled_by) VALUES
   (@cx1, 5,  'pending',   NULL),
